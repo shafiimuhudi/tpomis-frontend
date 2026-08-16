@@ -1,0 +1,1103 @@
+@import "tailwindcss";
+
+/* =========================================================
+  TPOMS V2 - URBANHUB INSPIRED DESIGN SYSTEM
+========================================================= */
+
+:root {
+  --tp-bg: #111111;
+  --tp-sidebar: #161616;
+  --tp-topbar: #191919;
+  --tp-card: #1b1b1b;
+  --tp-card-2: #202020;
+  --tp-hover: #262626;
+
+  --tp-primary: #08a7b5;
+  --tp-primary-dark: #078996;
+  --tp-orange: #ff815e;
+  --tp-success: #4cd964;
+  --tp-warning: #fedb33;
+  --tp-danger: #ff4d4f;
+  --tp-info: #00c2ff;
+
+  --tp-text: #f5f5f5;
+  --tp-muted: #9ca3af;
+  --tp-border: rgba(255,255,255,0.05);
+
+  --tp-radius: 22px;
+
+  --tp-shadow:
+  0 10px 30px rgba(0,0,0,0.35);
+
+  --tp-gradient:
+  linear-gradient(
+  135deg,
+  rgba(8,167,181,0.12),
+  rgba(255,129,94,0.08)
+  );
+}
+
+/* =========================================================
+  RESET
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--tp-bg);
+  color: var(--tp-text);
+
+  font-family:
+  Inter,
+  ui-sans-serif,
+  system-ui,
+  -apple-system,
+  BlinkMacSystemFont,
+  "Segoe UI",
+  sans-serif;
+
+  font-size: 14px;
+  line-height: 1.5;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* VERY IMPORTANT */
+body {
+  background:
+  radial-gradient(
+  circle at top left,
+  rgba(8,167,181,0.08),
+  transparent 25%
+  ),
+  radial-gradient(
+  circle at bottom right,
+  rgba(255,129,94,0.06),
+  transparent 25%
+  ),
+  #111111;
+
+  overflow-x: hidden;
+}
+
+/* REMOVE WHITE BACKGROUNDS */
+#__next,
+main,
+section,
+div {
+  border-color: var(--tp-border);
+}
+
+/* =========================================================
+  TYPOGRAPHY
+========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: white;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =========================================================
+  FORMS
+========================================================= */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  outline: none;
+}
+
+/* =========================================================
+  SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #161616;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #343434;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* =========================================================
+  GLOBAL HELPERS
+========================================================= */
+
+.tp-shell {
+  background: transparent;
+  color: white;
+}
+
+.tp-page {
+  min-height: 100vh;
+  background: transparent;
+}
+
+.tp-card {
+  background: linear-gradient(
+  180deg,
+  #1b1b1b,
+  #181818
+  );
+
+  border: 1px solid rgba(255,255,255,0.04);
+
+  border-radius: var(--tp-radius);
+
+  box-shadow: var(--tp-shadow);
+}
+
+.tp-card-soft {
+  background: #202020;
+
+  border: 1px solid rgba(255,255,255,0.04);
+
+  border-radius: 18px;
+}
+
+.tp-card-hover {
+  transition:
+  transform 0.22s ease,
+  background 0.22s ease,
+  border-color 0.22s ease;
+}
+
+.tp-card-hover:hover {
+  transform: translateY(-2px);
+
+  border-color:
+  rgba(8,167,181,0.22);
+
+  background:
+  #212121;
+}
+
+
+
+/* =========================================================
+  TPOMS URBANHUB LIGHT READABILITY
+  Final light-theme polish: UrbanHub-style text contrast,
+  readable buttons, clean white cards and soft teal canvas.
+========================================================= */
+
+:root,
+html[data-tpoms-theme='dark'] {
+  --tp-shell-bg: #191919;
+  --tp-sidebar-bg: #191919;
+  --tp-topbar-bg: #191919;
+  --tp-main-surface: #232625;
+  --tp-card-surface: #191919;
+  --tp-card-row: #202020;
+  --tp-control-surface: #252525;
+  --tp-control-hover: #2b2b2b;
+  --tp-card-hover: #202020;
+  --tp-overlay-surface: #161616;
+  --tp-hero-from: #17201f;
+  --tp-hero-via: #101314;
+  --tp-hero-to: #07353b;
+  --tp-border-soft: rgba(255,255,255,0.06);
+  --tp-border-strong: rgba(255,255,255,0.10);
+  --tp-text-strong: #ffffff;
+  --tp-text-normal: #d7dddb;
+  --tp-text-muted-dynamic: #9ca3af;
+  --tp-accent-readable: #12d7e6;
+  --tp-export-surface: #102225;
+  --tp-export-text: #12d7e6;
+  --tp-export-border: rgba(18,215,230,0.20);
+  --tp-export-hover: #123037;
+  --tp-disabled-surface: #102225;
+  --tp-disabled-text: #7f9298;
+  --tp-export-text: #12d7e6;
+  --tp-export-border: rgba(18,215,230,0.22);
+  --tp-export-hover: #123037;
+  --tp-shadow-soft: 0 22px 60px rgba(0,0,0,0.35);
+}
+
+html[data-tpoms-theme='light'] {
+  --tp-shell-bg: #ffffff;
+  --tp-sidebar-bg: #ffffff;
+  --tp-topbar-bg: #ffffff;
+  --tp-main-surface: #eaf5f3;
+  --tp-card-surface: #ffffff;
+  --tp-card-row: #edf6f4;
+  --tp-control-surface: #f5faf9;
+  --tp-control-hover: #e8f3f1;
+  --tp-card-hover: #f7fbfa;
+  --tp-overlay-surface: #ffffff;
+  --tp-hero-from: #ffffff;
+  --tp-hero-via: #f5fbfa;
+  --tp-hero-to: #e1f1ef;
+  --tp-border-soft: rgba(16,43,50,0.11);
+  --tp-border-strong: rgba(16,43,50,0.17);
+  --tp-text-strong: #082f35;
+  --tp-text-normal: #163b42;
+  --tp-text-muted-dynamic: #516970;
+  --tp-accent-readable: #078996;
+  --tp-export-surface: #eef8f7;
+  --tp-export-text: #087b86;
+  --tp-export-border: rgba(8,123,134,0.18);
+  --tp-export-hover: #e1f3f1;
+  --tp-disabled-surface: #edf3f2;
+  --tp-disabled-text: #7f969c;
+  --tp-export-text: #087b86;
+  --tp-export-border: rgba(8,123,134,0.18);
+  --tp-export-hover: #e0f4f2;
+  --tp-shadow-soft: 0 18px 45px rgba(20,62,70,0.10);
+}
+
+.tpoms-main-surface {
+  background:
+  radial-gradient(circle at top left, rgba(13,145,156,0.08), transparent 28%),
+  var(--tp-main-surface) !important;
+  color: var(--tp-text-normal) !important;
+}
+
+.tpoms-hero-surface {
+  background:
+  linear-gradient(
+  135deg,
+  var(--tp-hero-from) 0%,
+  var(--tp-hero-via) 55%,
+  var(--tp-hero-to) 100%
+  ) !important;
+  border-color: var(--tp-border-soft) !important;
+}
+
+/* UrbanHub light surfaces */
+html[data-tpoms-theme='light'] [class*="bg-[var(--tp-card-surface)]"],
+html[data-tpoms-theme='light'] [class*="bg-[var(--tp-overlay-surface)]"] {
+  background: var(--tp-card-surface) !important;
+  box-shadow: var(--tp-shadow-soft);
+}
+
+html[data-tpoms-theme='light'] [class*="bg-[var(--tp-card-row)]"] {
+  background: var(--tp-card-row) !important;
+  box-shadow: none;
+}
+
+html[data-tpoms-theme='light'] [class*="bg-[var(--tp-control-surface)]"] {
+  background: var(--tp-control-surface) !important;
+  box-shadow: none;
+}
+
+/* Safety net: no dark neutral panels in light mode. */
+html[data-tpoms-theme='light'] [class*="bg-[#050706]"],
+html[data-tpoms-theme='light'] [class*="bg-[#0a0f0e]"],
+html[data-tpoms-theme='light'] [class*="bg-[#0b1110]"],
+html[data-tpoms-theme='light'] [class*="bg-[#0f172a]"],
+html[data-tpoms-theme='light'] [class*="bg-[#101010]"],
+html[data-tpoms-theme='light'] [class*="bg-[#101211]"],
+html[data-tpoms-theme='light'] [class*="bg-[#111"],
+html[data-tpoms-theme='light'] [class*="bg-[#121212]"],
+html[data-tpoms-theme='light'] [class*="bg-[#141414]"],
+html[data-tpoms-theme='light'] [class*="bg-[#151515]"],
+html[data-tpoms-theme='light'] [class*="bg-[#151a19]"],
+html[data-tpoms-theme='light'] [class*="bg-[#161616]"],
+html[data-tpoms-theme='light'] [class*="bg-[#171717]"],
+html[data-tpoms-theme='light'] [class*="bg-[#171c1b]"],
+html[data-tpoms-theme='light'] [class*="bg-[#181818]"],
+html[data-tpoms-theme='light'] [class*="bg-[#191919]"],
+html[data-tpoms-theme='light'] [class*="bg-[#1c211f]"],
+html[data-tpoms-theme='light'] [class*="bg-[#202020]"],
+html[data-tpoms-theme='light'] [class*="bg-[#202725]"],
+html[data-tpoms-theme='light'] [class*="bg-[#232323]"],
+html[data-tpoms-theme='light'] [class*="bg-[#252525]"],
+html[data-tpoms-theme='light'] [class*="bg-[#2b2b2b]"],
+html[data-tpoms-theme='light'] [class*="bg-[#303030]"],
+html[data-tpoms-theme='light'] [class*="bg-[#343434]"],
+html[data-tpoms-theme='light'] [class*="bg-black/20"],
+html[data-tpoms-theme='light'] [class*="bg-black/22"],
+html[data-tpoms-theme='light'] [class*="bg-black/25"],
+html[data-tpoms-theme='light'] [class*="bg-black/28"] {
+  background: var(--tp-card-surface) !important;
+  background-image: none !important;
+  border-color: var(--tp-border-soft) !important;
+}
+
+/* Strong readable typography like UrbanHub */
+html[data-tpoms-theme='light'] body,
+html[data-tpoms-theme='light'] .tpoms-main-surface,
+html[data-tpoms-theme='light'] .tpoms-main-surface p,
+html[data-tpoms-theme='light'] .tpoms-main-surface td,
+html[data-tpoms-theme='light'] .tpoms-main-surface th,
+html[data-tpoms-theme='light'] .tpoms-main-surface label,
+html[data-tpoms-theme='light'] .tpoms-main-surface span,
+html[data-tpoms-theme='light'] .tpoms-main-surface div {
+  color: var(--tp-text-normal);
+}
+
+html[data-tpoms-theme='light'] h1,
+html[data-tpoms-theme='light'] h2,
+html[data-tpoms-theme='light'] h3,
+html[data-tpoms-theme='light'] h4,
+html[data-tpoms-theme='light'] h5,
+html[data-tpoms-theme='light'] h6,
+html[data-tpoms-theme='light'] strong,
+html[data-tpoms-theme='light'] b,
+html[data-tpoms-theme='light'] [class*="font-black"],
+html[data-tpoms-theme='light'] [class*="font-bold"],
+html[data-tpoms-theme='light'] [class*="text-white"] {
+  color: var(--tp-text-strong) !important;
+}
+
+html[data-tpoms-theme='light'] [class*="text-[#d7dddb]"],
+html[data-tpoms-theme='light'] [class*="text-[#c4c4c4]"],
+html[data-tpoms-theme='light'] [class*="text-[#b8b8b8]"],
+html[data-tpoms-theme='light'] [class*="text-[#9ca3af]"],
+html[data-tpoms-theme='light'] [class*="text-[#8f8f8f]"],
+html[data-tpoms-theme='light'] [class*="text-[#8b8b8b]"],
+html[data-tpoms-theme='light'] [class*="text-[#8ea0a8]"],
+html[data-tpoms-theme='light'] [class*="text-[#929b98]"],
+html[data-tpoms-theme='light'] [class*="text-[#7e8784]"],
+html[data-tpoms-theme='light'] [class*="text-[#8d9693]"] {
+  color: var(--tp-text-muted-dynamic) !important;
+}
+
+/* Accent text should be readable, not pale cyan on white. */
+html[data-tpoms-theme='light'] [class*="text-[#12d7e6]"],
+html[data-tpoms-theme='light'] [class*="text-[#18c4d2]"],
+html[data-tpoms-theme='light'] [class*="text-[#55f3ff]"],
+html[data-tpoms-theme='light'] [class*="text-[#02b4fa]"],
+html[data-tpoms-theme='light'] [class*="text-cyan"],
+html[data-tpoms-theme='light'] [class*="text-sky"] {
+  color: var(--tp-accent-readable) !important;
+}
+
+/* Buttons and action controls */
+html[data-tpoms-theme='light'] button:not([class*="bg-[#0d919c]"]):not([class*="bg-[#08a7b5]"]):not([class*="bg-red"]):not([class*="bg-green"]):not([class*="bg-orange"]) {
+  color: var(--tp-text-strong);
+}
+
+html[data-tpoms-theme='light'] button[class*="bg-[var(--tp-control-surface)]"],
+html[data-tpoms-theme='light'] button[class*="bg-[var(--tp-card-row)]"],
+html[data-tpoms-theme='light'] a[class*="bg-[var(--tp-control-surface)]"] {
+  background: var(--tp-control-surface) !important;
+  color: var(--tp-text-strong) !important;
+  border-color: var(--tp-border-soft) !important;
+}
+
+html[data-tpoms-theme='light'] button[class*="bg-[#0d919c]"],
+html[data-tpoms-theme='light'] a[class*="bg-[#0d919c]"],
+html[data-tpoms-theme='light'] button[class*="bg-[#08a7b5]"],
+html[data-tpoms-theme='light'] a[class*="bg-[#08a7b5]"] {
+  color: #ffffff !important;
+}
+
+/* Badges: keep status color but increase readability */
+html[data-tpoms-theme='light'] [class*="bg-[#0d919c]/10"],
+html[data-tpoms-theme='light'] [class*="bg-[#0d919c]/15"],
+html[data-tpoms-theme='light'] [class*="bg-[#12d7e6]/10"] {
+  background: #dff7f6 !important;
+  color: #087b86 !important;
+}
+
+html[data-tpoms-theme='light'] [class*="bg-[#59c86b]/10"],
+html[data-tpoms-theme='light'] [class*="bg-green"] {
+  color: #137a37 !important;
+}
+
+html[data-tpoms-theme='light'] [class*="bg-[#fedb33]/10"],
+html[data-tpoms-theme='light'] [class*="bg-yellow"] {
+  color: #8a6700 !important;
+}
+
+html[data-tpoms-theme='light'] [class*="bg-[#ff815e]/10"],
+html[data-tpoms-theme='light'] [class*="bg-orange"] {
+  color: #b74622 !important;
+}
+
+/* Borders, rings, inputs */
+html[data-tpoms-theme='light'] [class*="ring-white"],
+html[data-tpoms-theme='light'] [class*="border-white"] {
+  --tw-ring-color: var(--tp-border-soft) !important;
+  border-color: var(--tp-border-soft) !important;
+}
+
+html[data-tpoms-theme='light'] input,
+html[data-tpoms-theme='light'] select,
+html[data-tpoms-theme='light'] textarea {
+  background-color: var(--tp-control-surface) !important;
+  color: var(--tp-text-strong) !important;
+  border-color: var(--tp-border-soft) !important;
+}
+
+html[data-tpoms-theme='light'] input::placeholder,
+html[data-tpoms-theme='light'] textarea::placeholder {
+  color: #789097 !important;
+}
+
+/* Tables */
+html[data-tpoms-theme='light'] table thead {
+  background: #eef5f4 !important;
+  color: #456269 !important;
+}
+
+html[data-tpoms-theme='light'] table th,
+html[data-tpoms-theme='light'] table td {
+  color: #183b42 !important;
+  border-color: rgba(16,43,50,0.07) !important;
+}
+
+html[data-tpoms-theme='light'] tbody tr:hover {
+  background: #f8fcfb !important;
+}
+
+/* Clean white topbar/sidebar with readable nav text */
+html[data-tpoms-theme='light'] aside,
+html[data-tpoms-theme='light'] header {
+  background: #ffffff !important;
+  color: var(--tp-text-normal) !important;
+}
+
+html[data-tpoms-theme='light'] aside a,
+html[data-tpoms-theme='light'] aside button,
+html[data-tpoms-theme='light'] header button,
+html[data-tpoms-theme='light'] header input {
+  color: var(--tp-text-normal) !important;
+}
+
+html[data-tpoms-theme='light'] aside [class*="text-white"],
+html[data-tpoms-theme='light'] header [class*="text-white"] {
+  color: var(--tp-text-strong) !important;
+}
+
+html[data-tpoms-theme='light'] aside [class*="bg-[var(--tp-control-surface)]"],
+html[data-tpoms-theme='light'] header [class*="bg-[var(--tp-control-surface)]"] {
+  background: #f1f7f6 !important;
+}
+
+/* Charts */
+.apexcharts-canvas,
+.apexcharts-svg,
+.apexcharts-inner,
+.apexcharts-graphical,
+.apexcharts-grid,
+.apexcharts-plot-area {
+  background: transparent !important;
+}
+/* =========================================================
+  SIDEBAR
+========================================================= */
+
+.tp-sidebar {
+  background:
+  linear-gradient(
+  180deg,
+  #131313,
+  #101010
+  );
+
+  border-right:
+  1px solid rgba(255,255,255,0.05);
+}
+
+.tp-sidebar-menu {
+  color: #d1d5db;
+
+  transition: all 0.18s ease;
+}
+
+.tp-sidebar-menu:hover {
+  background: rgba(255,255,255,0.04);
+  color: white;
+}
+
+.tp-sidebar-menu-active {
+  background:
+  linear-gradient(
+  90deg,
+  #0891a1,
+  #08a7b5
+  );
+
+  color: white;
+
+  box-shadow:
+  0 8px 22px rgba(8,167,181,0.25);
+}
+
+/* =========================================================
+  TOPBAR
+========================================================= */
+
+.tp-topbar {
+  background:
+  rgba(25,25,25,0.92);
+
+  backdrop-filter: blur(18px);
+
+  border-bottom:
+  1px solid rgba(255,255,255,0.05);
+}
+
+.tp-search {
+  height: 44px;
+
+  border-radius: 14px;
+
+  background: #202020;
+
+  border:
+  1px solid rgba(255,255,255,0.04);
+
+  color: white;
+
+  transition: all 0.2s ease;
+}
+
+.tp-search:focus {
+  border-color:
+  rgba(8,167,181,0.4);
+
+  box-shadow:
+  0 0 0 4px rgba(8,167,181,0.08);
+}
+
+.tp-search::placeholder {
+  color: #777;
+}
+
+/* =========================================================
+  KPI CARDS
+========================================================= */
+
+.tp-kpi {
+  min-height: 150px;
+
+  padding: 24px;
+
+  border-radius: 24px;
+
+  background:
+  linear-gradient(
+  180deg,
+  #1a1a1a,
+  #171717
+  );
+
+  border:
+  1px solid rgba(255,255,255,0.04);
+
+  transition: all 0.22s ease;
+}
+
+.tp-kpi:hover {
+  transform: translateY(-3px);
+
+  border-color:
+  rgba(8,167,181,0.15);
+}
+
+.tp-kpi-icon {
+  width: 58px;
+  height: 58px;
+
+  border-radius: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================================
+  BUTTONS
+========================================================= */
+
+.tp-btn-primary {
+  height: 46px;
+
+  padding: 0 22px;
+
+  border-radius: 14px;
+
+  background:
+  linear-gradient(
+  180deg,
+  #08a7b5,
+  #078996
+  );
+
+  color: white;
+
+  font-weight: 700;
+
+  transition: all 0.18s ease;
+}
+
+.tp-btn-primary:hover {
+  transform: translateY(-1px);
+
+  box-shadow:
+  0 12px 24px rgba(8,167,181,0.22);
+}
+
+.tp-btn-orange {
+  height: 46px;
+
+  padding: 0 22px;
+
+  border-radius: 14px;
+
+  background:
+  linear-gradient(
+  180deg,
+  #ff8a65,
+  #ff815e
+  );
+
+  color: white;
+
+  font-weight: 700;
+}
+
+.tp-btn-warning {
+  height: 46px;
+
+  padding: 0 22px;
+
+  border-radius: 14px;
+
+  background:
+  linear-gradient(
+  180deg,
+  #ffd54f,
+  #ffc107
+  );
+
+  color: #111;
+
+  font-weight: 800;
+}
+
+/* =========================================================
+  TABLES
+========================================================= */
+
+.tp-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tp-table thead {
+  background: #202020;
+}
+
+.tp-table th {
+  color: #8e8e8e;
+
+  font-size: 12px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.08em;
+
+  font-weight: 700;
+}
+
+.tp-table td {
+  border-top:
+  1px solid rgba(255,255,255,0.04);
+
+  color: #e5e7eb;
+}
+
+.tp-table tr:hover {
+  background:
+  rgba(255,255,255,0.02);
+}
+
+/* =========================================================
+  BADGES
+========================================================= */
+
+.tp-badge-success {
+  background:
+  rgba(76,217,100,0.12);
+
+  color: #59c86b;
+}
+
+.tp-badge-warning {
+  background:
+  rgba(254,219,51,0.12);
+
+  color: #fedb33;
+}
+
+.tp-badge-danger {
+  background:
+  rgba(255,77,79,0.12);
+
+  color: #ff6767;
+}
+
+.tp-badge-info {
+  background:
+  rgba(0,194,255,0.12);
+
+  color: #00c2ff;
+}
+
+/* =========================================================
+  ANIMATIONS
+========================================================= */
+
+.tp-fade-up {
+  animation: tpFadeUp 0.4s ease;
+}
+
+@keyframes tpFadeUp {
+  from {
+  opacity: 0;
+  transform: translateY(14px);
+  }
+
+  to {
+  opacity: 1;
+  transform: translateY(0);
+  }
+}
+
+/* =========================================================
+  APEXCHARTS FIX
+========================================================= */
+
+.apexcharts-tooltip {
+  background: #1f1f1f !important;
+  border: 1px solid rgba(255,255,255,0.06) !important;
+  color: white !important;
+}
+
+.apexcharts-legend-text {
+  color: #d1d5db !important;
+}
+
+.apexcharts-gridline {
+  stroke: rgba(255,255,255,0.05) !important;
+}
+
+/* =========================================================
+  REMOVE LIGHT MODE FEELING
+========================================================= */
+
+.bg-white,
+.bg-gray-50,
+.bg-gray-100 {
+  background: transparent !important;
+}
+
+.text-black {
+  color: white !important;
+}
+
+
+/* =========================================================
+  TPOMS URBANHUB BUTTON TABLE FINAL FIX
+  Final polish for light-mode export/action buttons and tables.
+========================================================= */
+
+/* Export/download/utility buttons that were dark teal/black in light mode */
+html[data-tpoms-theme='light'] button[class*="bg-[#102225]"],
+html[data-tpoms-theme='light'] a[class*="bg-[#102225]"],
+html[data-tpoms-theme='light'] button[class*="bg-[#00343a]"],
+html[data-tpoms-theme='light'] a[class*="bg-[#00343a]"],
+html[data-tpoms-theme='light'] button[class*="bg-[#003149]"],
+html[data-tpoms-theme='light'] a[class*="bg-[#003149]"] {
+  background: #eef8f7 !important;
+  color: #087b86 !important;
+  border: 1px solid rgba(8,123,134,0.18) !important;
+  box-shadow: none !important;
+}
+
+/* Disabled export should not look like black block; keep it visibly disabled but light */
+html[data-tpoms-theme='light'] button:disabled,
+html[data-tpoms-theme='light'] button[disabled] {
+  background: #edf3f2 !important;
+  color: #7f969c !important;
+  border-color: rgba(16,43,50,0.10) !important;
+  opacity: 0.72 !important;
+  cursor: not-allowed !important;
+}
+
+/* Primary action buttons remain teal like UrbanHub */
+html[data-tpoms-theme='light'] button[class*="bg-[#0d919c]"]:not(:disabled),
+html[data-tpoms-theme='light'] a[class*="bg-[#0d919c]"],
+html[data-tpoms-theme='light'] button[class*="bg-[#08a7b5]"]:not(:disabled),
+html[data-tpoms-theme='light'] a[class*="bg-[#08a7b5]"] {
+  background: #0795a1 !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 24px rgba(7,149,161,0.16) !important;
+}
+
+/* Table polish to mimic UrbanHub: stronger text, soft header, clean action buttons */
+html[data-tpoms-theme='light'] table {
+  background: #ffffff !important;
+  color: #082f35 !important;
+}
+
+html[data-tpoms-theme='light'] table thead,
+html[data-tpoms-theme='light'] table thead tr {
+  background: #edf5f4 !important;
+}
+
+html[data-tpoms-theme='light'] table th {
+  color: #173f46 !important;
+  font-weight: 800 !important;
+  border-color: rgba(16,43,50,0.08) !important;
+}
+
+html[data-tpoms-theme='light'] table td {
+  color: #082f35 !important;
+  font-weight: 650 !important;
+  border-color: rgba(16,43,50,0.07) !important;
+}
+
+html[data-tpoms-theme='light'] table tbody tr {
+  background: #ffffff !important;
+  border-color: rgba(16,43,50,0.07) !important;
+}
+
+html[data-tpoms-theme='light'] table tbody tr:hover {
+  background: #f7fbfa !important;
+}
+
+/* Table action chips/buttons */
+html[data-tpoms-theme='light'] table button,
+html[data-tpoms-theme='light'] table a {
+  color: #087b86 !important;
+}
+
+html[data-tpoms-theme='light'] table button[class*="bg-[var(--tp-control-surface)]"],
+html[data-tpoms-theme='light'] table a[class*="bg-[var(--tp-control-surface)]"],
+html[data-tpoms-theme='light'] table button[class*="bg-[#252525]"],
+html[data-tpoms-theme='light'] table a[class*="bg-[#252525]"] {
+  background: #eef8f7 !important;
+  color: #087b86 !important;
+  border: 1px solid rgba(8,123,134,0.14) !important;
+}
+
+/* Pagination buttons like UrbanHub */
+html[data-tpoms-theme='light'] button[disabled][class*="rounded"],
+html[data-tpoms-theme='light'] table + div button[disabled],
+html[data-tpoms-theme='light'] section button[disabled] {
+  background: #eef3f2 !important;
+  color: #90a4aa !important;
+}
+
+html[data-tpoms-theme='light'] table + div button:not(:disabled),
+html[data-tpoms-theme='light'] section button:not(:disabled) {
+  border-color: rgba(16,43,50,0.10);
+}
+
+/* =========================================================
+  TPOMS VIDEO REVIEW FINAL LIGHT FIX
+  Fixes remaining light-mode issues seen in screen recording:
+  ApexCharts dark tooltip, export utility button, chart labels and table actions.
+========================================================= */
+
+html[data-tpoms-theme='light'] [class*="bg-[var(--tp-export-surface)]"] {
+  background: var(--tp-export-surface) !important;
+  color: var(--tp-export-text) !important;
+  border-color: var(--tp-export-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-tpoms-theme='light'] [class*="bg-[var(--tp-export-surface)]"] svg,
+html[data-tpoms-theme='light'] [class*="bg-[var(--tp-export-surface)]"] span {
+  color: var(--tp-export-text) !important;
+  stroke: var(--tp-export-text) !important;
+}
+
+html[data-tpoms-theme='light'] button[class*="bg-[var(--tp-export-surface)]"]:hover,
+html[data-tpoms-theme='light'] a[class*="bg-[var(--tp-export-surface)]"]:hover {
+  background: var(--tp-export-hover) !important;
+  color: var(--tp-export-text) !important;
+}
+
+html[data-tpoms-theme='light'] button[class*="bg-[var(--tp-export-surface)]"]:disabled,
+html[data-tpoms-theme='light'] button[class*="bg-[var(--tp-export-surface)]"][disabled] {
+  background: #edf3f2 !important;
+  color: #7f969c !important;
+  border-color: rgba(16,43,50,0.10) !important;
+  opacity: 0.78 !important;
+}
+
+/* ApexCharts tooltip should follow UrbanHub light mode, not the default dark tooltip. */
+html[data-tpoms-theme='light'] .apexcharts-tooltip,
+html[data-tpoms-theme='light'] .apexcharts-tooltip.apexcharts-theme-dark,
+html[data-tpoms-theme='light'] .apexcharts-tooltip.apexcharts-theme-light {
+  background: #ffffff !important;
+  color: #082f35 !important;
+  border: 1px solid rgba(16,43,50,0.12) !important;
+  box-shadow: 0 18px 45px rgba(20,62,70,0.16) !important;
+}
+
+html[data-tpoms-theme='light'] .apexcharts-tooltip-title {
+  background: #edf6f4 !important;
+  color: #082f35 !important;
+  border-bottom: 1px solid rgba(16,43,50,0.10) !important;
+}
+
+html[data-tpoms-theme='light'] .apexcharts-tooltip-series-group,
+html[data-tpoms-theme='light'] .apexcharts-tooltip-text,
+html[data-tpoms-theme='light'] .apexcharts-tooltip-y-group,
+html[data-tpoms-theme='light'] .apexcharts-tooltip-text-y-label,
+html[data-tpoms-theme='light'] .apexcharts-tooltip-text-y-value,
+html[data-tpoms-theme='light'] .apexcharts-tooltip-text-goals-value,
+html[data-tpoms-theme='light'] .apexcharts-tooltip-text-z-label,
+html[data-tpoms-theme='light'] .apexcharts-tooltip-text-z-value {
+  color: #082f35 !important;
+}
+
+html[data-tpoms-theme='light'] .apexcharts-xaxistooltip,
+html[data-tpoms-theme='light'] .apexcharts-yaxistooltip {
+  background: #ffffff !important;
+  color: #082f35 !important;
+  border: 1px solid rgba(16,43,50,0.12) !important;
+  box-shadow: 0 12px 26px rgba(20,62,70,0.12) !important;
+}
+
+html[data-tpoms-theme='light'] .apexcharts-text,
+html[data-tpoms-theme='light'] .apexcharts-legend-text,
+html[data-tpoms-theme='light'] .apexcharts-xaxis-label,
+html[data-tpoms-theme='light'] .apexcharts-yaxis-label {
+  fill: #516970 !important;
+  color: #516970 !important;
+}
+
+html[data-tpoms-theme='light'] .apexcharts-gridline {
+  stroke: rgba(16,43,50,0.08) !important;
+}
+
+/* Make table action buttons look intentional in light mode. */
+html[data-tpoms-theme='light'] table button,
+html[data-tpoms-theme='light'] table a {
+  background: #f5faf9;
+  color: #087b86 !important;
+  border-color: rgba(8,123,134,0.14) !important;
+}
+
+html[data-tpoms-theme='light'] table button:hover,
+html[data-tpoms-theme='light'] table a:hover {
+  background: #e7f5f3 !important;
+  color: #066a74 !important;
+}
+
+
+/* =========================================================
+  TPOMS VIDEO 2 FINAL REVIEW POLISH
+  Fixes the remaining black Apex custom tooltip and disabled export state.
+========================================================= */
+
+/* ApexCharts tooltip: force UrbanHub light tooltip even when Apex injects dark theme classes. */
+html[data-tpoms-theme='light'] .apexcharts-tooltip,
+html[data-tpoms-theme='light'] .apexcharts-tooltip.apexcharts-theme-dark,
+html[data-tpoms-theme='light'] .apexcharts-tooltip.apexcharts-theme-light,
+html[data-tpoms-theme='light'] .apexcharts-tooltip * {
+  color: #082f35 !important;
+}
+
+html[data-tpoms-theme='light'] .apexcharts-tooltip,
+html[data-tpoms-theme='light'] .apexcharts-tooltip.apexcharts-theme-dark,
+html[data-tpoms-theme='light'] .apexcharts-tooltip.apexcharts-theme-light,
+html[data-tpoms-theme='light'] .apexcharts-tooltip .tpoms-apex-custom-tooltip,
+html[data-tpoms-theme='light'] .apexcharts-tooltip div[style*="background:#111"],
+html[data-tpoms-theme='light'] .apexcharts-tooltip div[style*="background: #111"] {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border-color: rgba(16,43,50,0.12) !important;
+  box-shadow: 0 18px 45px rgba(20,62,70,0.16) !important;
+}
+
+html[data-tpoms-theme='light'] .apexcharts-tooltip-title {
+  background: #edf6f4 !important;
+  background-color: #edf6f4 !important;
+  color: #082f35 !important;
+  border-bottom: 1px solid rgba(16,43,50,0.10) !important;
+}
+
+html[data-tpoms-theme='light'] .apexcharts-tooltip-series-group,
+html[data-tpoms-theme='light'] .apexcharts-tooltip-text,
+html[data-tpoms-theme='light'] .apexcharts-tooltip-y-group,
+html[data-tpoms-theme='light'] .apexcharts-tooltip-text-y-label,
+html[data-tpoms-theme='light'] .apexcharts-tooltip-text-y-value {
+  color: #082f35 !important;
+}
+
+/* Export/utility action button: avoid black disabled block in light mode. */
+html[data-tpoms-theme='light'] [class*="bg-[var(--tp-export-surface)]"] {
+  background: var(--tp-export-surface) !important;
+  color: var(--tp-export-text) !important;
+  border-color: var(--tp-export-border) !important;
+}
+
+html[data-tpoms-theme='light'] [class*="bg-[var(--tp-export-surface)]"] svg,
+html[data-tpoms-theme='light'] [class*="bg-[var(--tp-export-surface)]"] span {
+  color: var(--tp-export-text) !important;
+  stroke: var(--tp-export-text) !important;
+}
+
+html[data-tpoms-theme='light'] button:disabled[class*="bg-[var(--tp-export-surface)]"],
+html[data-tpoms-theme='light'] button[disabled][class*="bg-[var(--tp-export-surface)]"],
+html[data-tpoms-theme='light'] button:disabled[class*="bg-[#102225]"],
+html[data-tpoms-theme='light'] button[disabled][class*="bg-[#102225]"] {
+  background: var(--tp-disabled-surface) !important;
+  color: var(--tp-disabled-text) !important;
+  border-color: rgba(16,43,50,0.10) !important;
+  opacity: 0.78 !important;
+}
+
+html[data-tpoms-theme='light'] button:disabled[class*="bg-[var(--tp-export-surface)]"] svg,
+html[data-tpoms-theme='light'] button[disabled][class*="bg-[var(--tp-export-surface)]"] svg {
+  stroke: var(--tp-disabled-text) !important;
+}
+
